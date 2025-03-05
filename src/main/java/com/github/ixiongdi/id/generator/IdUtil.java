@@ -2,8 +2,11 @@ package com.github.xiongdi.id.generator;
 
 import com.github.xiongdi.id.generator.custom.TimeBasedBusinessIdGenerator;
 import com.github.xiongdi.id.generator.custom.TimeBasedRandomIdGenerator;
+import com.github.xiongdi.id.generator.lexical.LexicalUUID;
+import com.github.xiongdi.id.generator.lexical.MicrosecondEpochClock;
 import com.github.xiongdi.id.generator.ulid.ULIDGenerator;
 import com.github.xiongdi.id.generator.uuid.DedicatedCounterUUIDv7Generator;
+import com.github.xiongdi.id.generator.uuid.FastUUIDToString;
 import com.github.xiongdi.id.generator.uuid.IncreasedClockPrecisionUUIDv7Generator;
 import com.github.xiongdi.id.generator.uuid.UUIDv7Generator;
 import com.github.xiongdi.id.generator.uuid.UUIDv8Generator;
@@ -35,7 +38,31 @@ public class IdUtil {
     public static UUID customUUID() {
         return UUIDv8Generator.next();
     }
+
     public static String ulid() {
-        return ULIDGenerator.next();
+        return ULIDGenerator.generate();
+    }
+
+    public static String lexicalUUID() {
+        return LexicalUUID.generate(MicrosecondEpochClock.getInstance()).toString();
+    }
+    
+    /**
+     * 使用高效的toString方法将UUID转换为字符串
+     *
+     * @param uuid 要转换的UUID
+     * @return UUID的字符串表示
+     */
+    public static String fastToString(UUID uuid) {
+        return FastUUIDToString.toString(uuid);
+    }
+    
+    /**
+     * 生成一个UUID v7并使用高效的toString方法转换为字符串
+     *
+     * @return UUID v7的字符串表示
+     */
+    public static String fastUUIDv7String() {
+        return FastUUIDToString.toString(unixTimeBasedUUID());
     }
 }
