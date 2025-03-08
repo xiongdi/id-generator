@@ -1,2 +1,2 @@
 org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
-  com.github.xiongdi.id.generator.config.IdGeneratorAutoConfiguration
+  icu.congee.id.generator.config.IdGeneratorAutoConfiguration
