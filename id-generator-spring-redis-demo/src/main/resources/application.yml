@@ -1,6 +1,6 @@
 spring:
   data:
     redis:
-      host: congee.icu
-      port: 6379
-      password: your-redis-password
+      host: ${REDIS_HOST:congee.icu}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:your-redis-password
