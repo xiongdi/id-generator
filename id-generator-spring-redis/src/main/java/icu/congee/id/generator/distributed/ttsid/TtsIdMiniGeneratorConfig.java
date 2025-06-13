@@ -8,14 +8,14 @@ import org.springframework.context.annotation.Configuration;
 @Data
 public class TtsIdMiniGeneratorConfig {
     @Value("${IdGenerator.TtsIdMini.namespace:default}")
-    private int namespace;
+    private String namespace = "default";
 
     @Value("${IdGenerator.TtsIdMini.timestampBits:31}")
-    private int timestampBits;
+    private Integer timestampBits = 31;
 
     @Value("${IdGenerator.TtsIdMini.timestampBits:10}")
-    private int threadIdBits;
+    private Integer threadIdBits = 10;
 
     @Value("${IdGenerator.TtsIdMini.timestampBits:12}")
-    private int sequenceBits;
+    private Integer sequenceBits = 12;
 }
