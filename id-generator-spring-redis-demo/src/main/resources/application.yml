@@ -6,6 +6,6 @@ spring:
     password: your-mysql-password
   data:
     redis:
-      host: congee.icu
+      host: localhost
       port: 6379
       password: your-redis-password
