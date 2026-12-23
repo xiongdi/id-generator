@@ -13,23 +13,31 @@
 
 </div>
 
-> 🚀 **一个高性能、功能丰富的分布式ID生成器库**
-> 
-> 本项目汇集了互联网上绝大部分的ID生成算法，加上一些自己原创的算法，旨在提供简单、易用、全面的ID生成解决方案。
+> 🧭 **ID 生成算法参考实现、测试向量与性能基准**
+>
+> 本项目系统收录 38 种 ID 生成算法（Snowflake、UUID 系列、ULID、CosId 等，以及原创算法），提供统一 API 的 Java 参考实现、算法文档与 JMH 性能基准；既可用于对照、审计或验证自研 / AI 生成的 ID 实现，也仍是可直接通过 Maven Central 复用的生产级库。
+
+## 🎯 定位
+
+- **算法参考实现**：每种算法一份可运行、可对照的 Java 实现与中文文档（见 [`docs/ID生成算法介绍`](./docs/ID生成算法介绍/)）。
+- **性能测试基准**：`id-generator-benchmark` 提供 JMH 吞吐/延迟基准，用于横向比较实现优劣。
+- **实现验证基线**：提供统一 API、测试用例与示例输出，作为自研或 AI 生成实现的对照基准；固定测试向量与跨语言 oracle 路线见 [REFERENCE.md](./REFERENCE.md)。
 
 ## ✨ 特性
 
 - 🔥 **纯Java实现** - 核心模块仅依赖JDK 8+，无任何第三方依赖
 - 🌐 **分布式支持** - 提供基于Redis的分布式ID生成方案
-- 🎯 **38种算法** - 涵盖Snowflake、UUID系列、自定义算法等
-- ⚡ **高性能** - 经过JMH基准测试优化，支持高并发场景
+- 🎯 **38种算法参考实现** - 涵盖Snowflake、UUID系列、ULID等及原创算法
+- ⚡ **性能基准** - JMH基准测试，支持吞吐与延迟对比
+- 🧪 **测试基线** - 单元测试与示例输出，便于对照验证实现
 - 🔌 **多框架集成** - 支持Spring、Vert.x、Solon等主流框架
 - 📦 **模块化设计** - 按需引入，减少依赖冲突
 - 🛡️ **类型安全** - 完善的类型定义和异常处理
-- 📚 **文档完善** - 详细的使用文档和示例代码
+- 📚 **文档完善** - 每种算法一篇说明文档与使用示例
 
 ## 📚 目录
 
+- [定位](#-定位)
 - [特性](#-特性)
 - [模块矩阵](#-模块矩阵)
 - [快速开始](#-快速开始)
@@ -45,11 +53,11 @@
 
 | 模块 | 描述 | JDK版本 | 依赖 |
 |--------|------|----------|------|
-| `id-generator-core` | ⭐ 纯Java核心算法，38种ID生成策略 | 8+ | 无 |
+| `id-generator-core` | ⭐ 纯Java核心算法，38种ID生成参考实现 | 8+ | 无 |
 | `id-generator-spring-redis` | 🌐 分布式ID生成（Redisson） | 25+ | Spring Boot 3 |
 | `id-generator-web` | 🌍 示例Web应用，演示各种算法 | 25+ | Spring Boot 3 |
 | `id-generator-service-*` | 🔗 多框架接入（Spring MVC/WebFlux、Vert.x、Solon、Feat） | 25+ | 对应框架 |
-| `id-generator-benchmark` | ⚡ JMH基准测试，性能对比分析 | 25+ | JMH |
+| `id-generator-benchmark` | ⚡ JMH基准测试与算法性能对比基准 | 25+ | JMH |
 | `id-generator-bom`/`id-generator-dependencies` | 📦 BOM与依赖版本管理 | - | - |
 
 ## 🚀 快速开始
@@ -217,7 +225,7 @@ public class IdGeneratorDemoApplication implements CommandLineRunner {
 
 ## 📊 ID算法介绍
 
-本项目提供了38种不同的ID生成算法，每种算法都有其特定的优势和适用场景：
+本项目提供了38种ID生成算法的参考实现，每种算法都有其特定的优势和适用场景：
 
 ### ✨ 推荐算法
 
@@ -281,6 +289,7 @@ public class IdGeneratorDemoApplication implements CommandLineRunner {
 
 ## 📝 文档导航
 
+- [🧭 参考实现与测试基准](./REFERENCE.md)
 - [🚀 快速开始](./docs/quick-start.md)
 - [📊 算法指南](./docs/algorithms-guide.md)
 - [⚡ 性能优化](./docs/performance-tuning.md)
